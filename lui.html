@@ -387,12 +387,12 @@ nav.grab button.hv{font-weight:800}
 <script>
 const T={
 del:{do:["Prenditi del tempo da solo, senza sensi di colpa","Scrivi cosa ti ha deluso e cosa puoi cambiare","Fai una breve camminata all’aria aperta"],
-dont:["Non tenerti tutto dentro: parlane con Luna o un amico","Evita di decidere cose importanti a caldo","Non restare ore sul telefono a rimuginare"],
+dont:["Non tenerti tutto dentro: parlane con qualcuno","Evita di decidere cose importanti a caldo","Non restare ore sul telefono a rimuginare"],
 say:["È solo una giornata storta, non è tutta la mia vita.","Posso ripartire domani, un passo alla volta.","Chiedere aiuto non è debolezza."]},
 neu:{do:["Scegli una piccola cosa che ti piace e falla oggi","Chiudi una cosa in sospeso: ti dà slancio","Scrivi a qualcuno a cui tieni, anche solo un messaggio"],
 dont:["Non forzarti a essere al massimo: va bene anche così","Evita di confrontarti con gli altri","Non rimandare tutto a domani"],
 say:["Una giornata tranquilla è comunque una buona giornata.","Cosa mi farebbe stare un po’ meglio adesso?","Va bene non avere voglia di niente di speciale."]},
-fel:{do:["Continua così: ricorda cosa ti ha fatto stare bene oggi","Segnalo in una nota, così potrai ripeterlo","Condividi la buona energia con Luna o con gli amici"],
+fel:{do:["Continua così: ricorda cosa ti ha fatto stare bene oggi","Segnalo in una nota, così potrai ripeterlo","Condividi la buona energia con qualcuno"],
 dont:["Non caricarti di impegni sull’onda dell’entusiasmo","Evita di trascurare sonno e pause","Non dare per scontato ciò che funziona"],
 say:["Mi sento bene e me lo sono meritato.","Questa routine funziona: la tengo.","Posso godermela senza sensi di colpa."]}};
 const PM={
@@ -405,11 +405,11 @@ const PH=PM,MO=["del","neu","fel"],ORD=["foll","neu","pms"],SK={del:"pms",neu:"n
 const BC={del:"#F28B82",neu:"#C5B3EC",fel:"#FFD45E"};
 const MDD={del:"Un po’ giù",neu:"Tranquillo",fel:"Carico e sereno"};
 const Y={
-del:[["Sfogo","Dai un nome a ciò che senti","Scrivere in una frase cosa ti ha deluso rende il pensiero meno confuso e più gestibile."],["Corpo","Muoviti anche poco","Dieci minuti di camminata aiutano l’umore più di quanto sembri."],["Persone","Solo sì, isolato no","Tempo per te va bene: un messaggio a Luna o a un amico basta per non chiuderti."]],
+del:[["Sfogo","Dai un nome a ciò che senti","Scrivere in una frase cosa ti ha deluso rende il pensiero meno confuso e più gestibile."],["Corpo","Muoviti anche poco","Dieci minuti di camminata aiutano l’umore più di quanto sembri."],["Persone","Solo sì, isolato no","Tempo per te va bene: un messaggio a qualcuno basta per non chiuderti."]],
 neu:[["Equilibrio","Va bene stare nel mezzo","Non ogni giorno deve essere speciale: la costanza conta più dei picchi."],["Spinta","Una cosa piccola","Un’azione semplice, come uscire o cucinare, spesso fa salire l’umore."],["Notare","Cosa ti manca oggi?","Sonno, movimento o compagnia: spesso il neutro dipende da uno di questi."]],
 fel:[["Ripetere","Cosa ha funzionato?","Segna in una nota cosa ti ha fatto stare bene: sarà la tua guida nei giorni no."],["Energia","Usala bene","Quando ti senti carico è il momento di fare ciò che rimandi da tempo."],["Condividere","La felicità si moltiplica","Raccontare una bella giornata a qualcuno la rende più lunga."]]};
 const IDEE={
-fel:{fare:["Aperitivo o cena con gli amici","Organizza qualcosa di bello per Luna","Allenamento o partita: sfrutta l’energia","Prova un posto nuovo in città","Gita in giornata fuori porta","Chiama qualcuno che non senti da un po’","Inizia quel progetto che rimandi","Serata giochi o console con gli amici","Cucina qualcosa di nuovo","Passeggiata lunga con la tua musica"],
+fel:{fare:["Aperitivo o cena con gli amici","Organizza qualcosa di bello per lei","Allenamento o partita: sfrutta l’energia","Prova un posto nuovo in città","Gita in giornata fuori porta","Chiama qualcuno che non senti da un po’","Inizia quel progetto che rimandi","Serata giochi o console con gli amici","Cucina qualcosa di nuovo","Passeggiata lunga con la tua musica"],
 pen:["Cosa mi ha fatto sentire davvero bene oggi, e perché proprio questo?", "Quando ho smesso di pensare al tempo, oggi?", "Questa felicità dipende da me o da qualcosa che è successo?", "Quale parte di me ha preso il comando oggi, e mi piace?", "Cosa sto facendo che vorrei non smettere mai di fare?", "Di cosa sono grato, anche se non lo dico mai?", "Chi mi ha fatto stare bene e glielo ho detto?", "Cosa mi sta dicendo questo momento su ciò che conta per me?", "Cosa ho capito di me stesso questa settimana?", "Come posso portare questa sensazione anche nei giorni difficili?"]},
 neu:{fare:["Un film o una serie sul divano","Fai due passi senza meta","Cucina qualcosa di semplice che ti piace","Metti a posto scrivania o camera","Caffè con un amico","Gioca un po’ ai videogiochi","Un podcast o un disco nuovo","Fai la spesa con calma","Leggi qualche pagina di un libro","Programma il weekend"],
 pen:["Cosa provo davvero, se non devo dare una risposta giusta?", "Sto bene o sto solo evitando di sentire qualcosa?", "Cosa mi manca oggi: sonno, movimento, compagnia o senso?", "Quando mi sono sentito acceso l’ultima volta, e cosa facevo?", "C’è qualcosa che rimando perché mi spaventa?", "Cosa vorrei che qualcuno capisse di me senza spiegarlo?", "Sto vivendo la giornata o la sto solo attraversando?", "Quale decisione sto evitando di prendere?", "Cosa farei oggi se non avessi paura di sbagliare?", "Che persona voglio essere tra un anno, e cosa cambio da domani?"]},
@@ -524,7 +524,7 @@ function home(){const t=today(),ck=mk(t),k=ck||"unk",p=PM[k];theme(ck||"unk");
 function plain(h){const e=document.createElement("div");e.innerHTML=h;return e.textContent.trim()}
 const NI=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M5 12h14M5 17h9"/></svg>`;
 const SI=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-const NSUG=[[SI('<path d="M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z"/>'),"Cosa mi ha fatto stare bene"],[SI('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),"Obiettivi della settimana"],[SI('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),"Cose da dire a Luna"]];
+const NSUG=[[SI('<path d="M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z"/>'),"Cosa mi ha fatto stare bene"],[SI('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),"Obiettivi della settimana"],[SI('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),"Cose da dire a lei"]];
 function nDate(u){const a=today(),b=new Date(u),x=new Date(b.getFullYear(),b.getMonth(),b.getDate()),k=diff(x,a);return k===0?"Oggi":k===1?"Ieri":fd(x)}
 function cleanN(){if(!nid)return;const n=S.notes.find(x=>x.id===nid);if(n&&!n.t.trim()&&!plain(n.h)){S.notes=S.notes.filter(x=>x!==n);save()}}
 function openN(id){nid=id;delArm=false;render();window.scrollTo(0,0)}
