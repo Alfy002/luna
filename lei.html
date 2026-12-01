@@ -505,7 +505,7 @@ function home(){const{L,last,d,P}=calc(),late=d>L,day=late?L:d,k=ph(day,L,P),p=P
  const nm=(S.lei&&S.lei.n||"").trim(),t=today(),WD=["D","L","M","M","G","V","S"];
  let ch=[],pk=k;for(let n=1;n<=L&&ch.length<4;n++){const dd=((day-1+n)%L)+1,q=ph(dd,L,P);if(q!==pk){ch.push([q,add(t,n)]);pk=q}}
  let nx=add(last,L);while(nx<=t&&!late)nx=add(nx,L);
- const strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=late&&i>=0?k:phOn(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
+ const lateR=diff(last,real())+1>L,strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=lateR&&diff(last,dt)+1>L?ph(L,L,P):phOn(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
  const sg=segs(L,P),ns=sg.length;let ci=0;sg.forEach((x,j)=>{if(x[1]<=day)ci=j});
  const FP=[[-2,"left:calc(50% - 211px);top:127px",48],[-1,"left:calc(50% - 157px);top:107px",54],[0,"left:calc(50% - 60px);top:39px",120],[1,"left:calc(50% + 103px);top:107px",54],[2,"left:calc(50% + 163px);top:127px",48]];
  const fl=FP.map(([o,st,z],i)=>`<div class="fl${o===0?" c0":""}" style="${st}"><div class="fi" style="animation-duration:${(4.2+[0,1,2,1,0][i]*.6).toFixed(2)}s;animation-delay:-${([0,1,2,1,0][i]*1.1+(performance.now()-T0)/1000).toFixed(2)}s">${bub(sg[((ci+o)%ns+ns)%ns][0],z)}</div></div>`).join("");
