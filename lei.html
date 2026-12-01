@@ -468,7 +468,7 @@ const fd=d=>d.toLocaleDateString("it-IT",{day:"numeric",month:"short"});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function calc(){const c=[...S.cycles].sort();let L=28;
  if(c.length>1){let g=0;for(let i=1;i<c.length;i++)g+=diff(D(c[i-1]),D(c[i]));L=Math.min(40,Math.max(21,Math.round(g/(c.length-1))))}
- const last=add(D(c[c.length-1]),-Math.floor((S.p||5)/2));let d=diff(last,today())+1;if(d<1)d=((d-1)%L+L)%L+1;const d0=diff(last,real())+1;if(d0<=L&&d>L)d=(d-1)%L+1;return{L,last,d,P:S.p}}
+ const last=add(D(c[c.length-1]),-Math.floor((S.p||5)/2));let d=diff(last,today())+1;if(d<1)d=((d-1)%L+L)%L+1;const d0=diff(last,real())+1;if(d0<=L&&d>L)d=(d-1)%L+1;{const n0=d0-L,o=diff(real(),today());if(n0>=1&&n0<=3&&o>=1)d=o}return{L,last,d,P:S.p}}
 function ph(day,L,P){const o=L-14;
  if(day<=P)return"mest";if(day>=L-4)return"pms";
  if(day>=o-1&&day<=o+1)return"ovul";if(day>=P+1&&day<=o-2)return"foll";
@@ -501,11 +501,12 @@ function tapHk(id){if(id===hk)return;const o=["say","do","dont"];mvPill(".seg",o
 function tapIk(id){if(id===ik)return;const o=CAT.map(c=>c[0]);mvPill("#iseg",o.indexOf(id));swFx(setIk,id,o.indexOf(id)>o.indexOf(ik)?1:-1,"#il")}
 function swFx(fn,v,d,sel){const el=document.querySelector(sel);if(!el){fn(v);return}el.style.transition="opacity .14s,transform .14s";el.style.opacity=0;el.style.transform="translateX("+(-d*28)+"px)";
  setTimeout(()=>{fn(v);const e=document.querySelector(sel);if(!e)return;e.style.transition="none";e.style.opacity=0;e.style.transform="translateX("+(d*28)+"px)";e.getBoundingClientRect();e.style.transition="opacity .22s,transform .22s";e.style.opacity=1;e.style.transform="none"},140)}
-function home(){const{L,last,d,P}=calc(),late=d>L,day=late?L:d,k=ph(day,L,P),p=PH[k];theme(k);
+function home(){const{L,last,d,P}=calc(),late=d>L,day=late?L:d,k=ph(day,L,P),p=late?Object.assign({},PH[k],{n:"Ciclo in ritardo"}):PH[k];theme(k);
  const nm=(S.lei&&S.lei.n||"").trim(),t=today(),WD=["D","L","M","M","G","V","S"];
  let ch=[],pk=k;for(let n=1;n<=L&&ch.length<4;n++){const dd=((day-1+n)%L)+1,q=ph(dd,L,P);if(q!==pk){ch.push([q,add(t,n)]);pk=q}}
+ if(late&&d-L>3)ch=[];
  let nx=add(last,L);while(nx<=t&&!late)nx=add(nx,L);
- const lateR=diff(last,real())+1>L,strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=lateR&&diff(last,dt)+1>L?ph(L,L,P):phOn(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
+ const strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=phV(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
  const sg=segs(L,P),ns=sg.length;let ci=0;sg.forEach((x,j)=>{if(x[1]<=day)ci=j});
  const FP=[[-2,"left:calc(50% - 211px);top:127px",48],[-1,"left:calc(50% - 157px);top:107px",54],[0,"left:calc(50% - 60px);top:39px",120],[1,"left:calc(50% + 103px);top:107px",54],[2,"left:calc(50% + 163px);top:127px",48]];
  const fl=FP.map(([o,st,z],i)=>`<div class="fl${o===0?" c0":""}" style="${st}"><div class="fi" style="animation-duration:${(4.2+[0,1,2,1,0][i]*.6).toFixed(2)}s;animation-delay:-${([0,1,2,1,0][i]*1.1+(performance.now()-T0)/1000).toFixed(2)}s">${bub(sg[((ci+o)%ns+ns)%ns][0],z)}</div></div>`).join("");
@@ -516,12 +517,12 @@ function home(){const{L,last,d,P}=calc(),late=d>L,day=late?L:d,k=ph(day,L,P),p=P
  <div class="days">${strip}</div>
  <div class="pn"><div class="ix">${bub(k,42)}<div><span class="tag">${p.n}</span><div>${esc(p.i)}</div></div></div>
  <div class="prog"><i style="width:${Math.round(day/L*100)}%"></i></div>
- <div class="nx">${late?`<b>Ciclo in ritardo di ${d-L} giorni</b> rispetto alla media`:`Prossimo ciclo previsto: <b>${fd(nx)}</b>`}</div></div>
+ <div class="nx">${late?`<b>Ciclo in ritardo di ${d-L} ${d-L===1?"giorno":"giorni"}</b> rispetto alla media`:`Prossimo ciclo previsto: <b>${fd(nx)}</b>`}</div></div>
  <div class="seg"><i class="pl" style="transform:translateX(calc(${tabs.findIndex(t=>t[0]===hk)}*(100% + 4px)))"></i>${tabs.map(([id,l])=>`<button class="${hk===id?"on":""}" onclick="tapHk('${id}')">${l}</button>`).join("")}</div>
  <div class="tips">${tipsH(k,p)}</div>
  <div class="sec">Per capirla meglio</div>${car(k)}
- <div class="sec">Prossime fasi</div>
- <div class="tl">${ch.map(([q,dt])=>`<div class="row">${bub(q,36)}<b>${PH[q].n}</b><span style="margin-left:auto;color:var(--m)">${fd(dt)}</span></div>`).join("")}</div>
+ ${ch.length?`<div class="sec">Prossime fasi</div>
+ <div class="tl">${ch.map(([q,dt])=>`<div class="row">${bub(q,36)}<b>${PH[q].n}</b><span style="margin-left:auto;color:var(--m)">${fd(dt)}</span></div>`).join("")}</div>`:""}
  <button class="cta h48" onclick="startToday(this)">Il ciclo è iniziato oggi</button>
  <p class="foot">Stime basate su medie generiche, non su dati medici: ogni donna è diversa. Il consiglio migliore resta chiederle come sta.</p>`}
 const TI=(d,w)=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
@@ -626,7 +627,8 @@ function ideas(){const{L,d,P}=calc(),k=ph(d>L?L:d,L,P),p=PH[k];theme(k);const li
  return`<h1>Idee</h1><p class="sub">Per la fase <b style="color:var(--a)">${p.n}</b></p>
  <div class="seg" id="iseg"><i class="pl" style="width:calc((100% - 22px)/4);transform:translateX(calc(${i}*(100% + 4px)))"></i>${CAT.map(([c,l])=>`<button class="${c===ik?"on":""}" onclick="tapIk('${c}')">${l}</button>`).join("")}</div>
  <div class="tips" id="il">${list}</div>`}
-function phOn(dt){const{L,last,P}=calc();return ph(((diff(last,dt)%L)+L)%L+1,L,P)}
+function phOn(dt){const{L,last,P}=calc(),di=diff(last,dt)+1;if(diff(last,real())+1>L&&di>L){const o=diff(real(),dt);return o>=1?ph((o-1)%L+1,L,P):"pms"}return ph(((di-1)%L+L)%L+1,L,P)}
+function phV(dt){const{L,last,P}=calc(),n=diff(last,real())+1-L,di=diff(last,dt)+1;if(n>=1&&di>L){const o=diff(real(),dt);return o>=1&&n<=3?ph(o,L,P):"pms"}return phOn(dt)}
 const msD=()=>{const l=S.lei||{};return l.m?D(l.m):null};
 function mvs(dt){const st=msD();if(!st||dt<=st)return false;const dm=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();return dt.getDate()===Math.min(st.getDate(),dm)}
 function msHint(){const st=msD();if(!st)return"";const rt=real();let n=(rt.getFullYear()-st.getFullYear())*12+rt.getMonth()-st.getMonth();if(n<1)n=1;const at=k=>{const m=st.getMonth()+k,dm=new Date(st.getFullYear(),m+1,0).getDate();return new Date(st.getFullYear(),m,Math.min(st.getDate(),dm))};let c=at(n);if(c<rt){n++;c=at(n)}const k=diff(rt,c);return k>1?`Mesiversario tra ${k} giorni`:k===1?"Mesiversario domani":"Oggi è il vostro mesiversario!"}
