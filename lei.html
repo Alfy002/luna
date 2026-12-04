@@ -506,7 +506,7 @@ function home(){const{L,last,d,P}=calc(),late=d>L,day=late?L:d,k=ph(day,L,P),p=l
  let ch=[],pk=k;for(let n=1;n<=L&&ch.length<4;n++){const dd=((day-1+n)%L)+1,q=ph(dd,L,P);if(q!==pk){ch.push([q,add(t,n)]);pk=q}}
  if(late&&d-L>3)ch=[];
  let nx=add(last,L);while(nx<=t&&!late)nx=add(nx,L);
- const strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=phV(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
+ const strip=[-2,-1,0,1,2,3,4].map(i=>{const dt=add(real(),i),q=phOn(dt);return`<div class="dy${i===OFF?" t":""}${OFF&&i===0?" r":""}" onclick="setOff(${i})"><div class="lt">${WD[dt.getDay()]}</div><div class="bb">${bub(q,40)}</div></div>`}).join("");
  const sg=segs(L,P),ns=sg.length;let ci=0;sg.forEach((x,j)=>{if(x[1]<=day)ci=j});
  const FP=[[-2,"left:calc(50% - 211px);top:127px",48],[-1,"left:calc(50% - 157px);top:107px",54],[0,"left:calc(50% - 60px);top:39px",120],[1,"left:calc(50% + 103px);top:107px",54],[2,"left:calc(50% + 163px);top:127px",48]];
  const fl=FP.map(([o,st,z],i)=>`<div class="fl${o===0?" c0":""}" style="${st}"><div class="fi" style="animation-duration:${(4.2+[0,1,2,1,0][i]*.6).toFixed(2)}s;animation-delay:-${([0,1,2,1,0][i]*1.1+(performance.now()-T0)/1000).toFixed(2)}s">${bub(sg[((ci+o)%ns+ns)%ns][0],z)}</div></div>`).join("");
@@ -627,8 +627,7 @@ function ideas(){const{L,d,P}=calc(),k=ph(d>L?L:d,L,P),p=PH[k];theme(k);const li
  return`<h1>Idee</h1><p class="sub">Per la fase <b style="color:var(--a)">${p.n}</b></p>
  <div class="seg" id="iseg"><i class="pl" style="width:calc((100% - 22px)/4);transform:translateX(calc(${i}*(100% + 4px)))"></i>${CAT.map(([c,l])=>`<button class="${c===ik?"on":""}" onclick="tapIk('${c}')">${l}</button>`).join("")}</div>
  <div class="tips" id="il">${list}</div>`}
-function phOn(dt){const{L,last,P}=calc(),di=diff(last,dt)+1;if(diff(last,real())+1>L&&di>L){const o=diff(real(),dt);return o>=1?ph((o-1)%L+1,L,P):"pms"}return ph(((di-1)%L+L)%L+1,L,P)}
-function phV(dt){const{L,last,P}=calc(),n=diff(last,real())+1-L,di=diff(last,dt)+1;if(n>=1&&di>L){const o=diff(real(),dt);return o>=1&&n<=3?ph(o,L,P):"pms"}return phOn(dt)}
+function phOn(dt){const{L,last,P}=calc(),n=diff(last,real())+1-L,di=diff(last,dt)+1;if(n>=1&&di>L){const o=diff(real(),dt);return o>=1&&n<=3?ph(o,L,P):"pms"}return ph(((di-1)%L+L)%L+1,L,P)}
 const msD=()=>{const l=S.lei||{};return l.m?D(l.m):null};
 function mvs(dt){const st=msD();if(!st||dt<=st)return false;const dm=new Date(dt.getFullYear(),dt.getMonth()+1,0).getDate();return dt.getDate()===Math.min(st.getDate(),dm)}
 function msHint(){const st=msD();if(!st)return"";const rt=real();let n=(rt.getFullYear()-st.getFullYear())*12+rt.getMonth()-st.getMonth();if(n<1)n=1;const at=k=>{const m=st.getMonth()+k,dm=new Date(st.getFullYear(),m+1,0).getDate();return new Date(st.getFullYear(),m,Math.min(st.getDate(),dm))};let c=at(n);if(c<rt){n++;c=at(n)}const k=diff(rt,c);return k>1?`Mesiversario tra ${k} giorni`:k===1?"Mesiversario domani":"Oggi è il vostro mesiversario!"}
@@ -730,5 +729,7 @@ window.addEventListener("resize",placePill);
  nv.addEventListener("click",e=>{if(sup){e.stopPropagation();e.preventDefault();sup=false}},true)})();
 function swUpd(){const a=document.getElementById("sw");if(!a)return;a.textContent="Lui";a.href="lui#"+tab;a.style.display=(tab==="notes"&&nid)?"none":""}
 render();normSfx();
+let lastDay=+real();function newDay(){if(+real()===lastDay||document.activeElement&&document.activeElement.matches("input,textarea,[contenteditable=true]"))return;lastDay=+real();OFF=0;sel=null;render()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)newDay()});addEventListener("pageshow",newDay);addEventListener("focus",newDay);setInterval(newDay,30000);
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 </script></body></html>
